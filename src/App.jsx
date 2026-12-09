@@ -188,13 +188,6 @@ const dailyPnL = Object.entries(
   setLots(String(trade.lots))
   setProfit(String(trade.profit))
 }
-<button
-  type="button"
-  className="edit-button"
-  onClick={() => editTrade(trade)}
->
-  Edit
-</button>
     function deleteTrade(id) {
     const confirmed = window.confirm(
       'Are you sure you want to delete this trade?'
