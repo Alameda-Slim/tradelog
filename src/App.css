@@ -1,0 +1,149 @@
+
+.dashboard {
+  max-width: 1400px;
+  margin: auto;
+  padding: 40px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #263244;
+  padding-bottom: 24px;
+}
+
+.header h1 {
+  font-size: 36px;
+  letter-spacing: -1.5px;
+}
+
+.header h1 span {
+  color: #d4af37;
+}
+
+.header p,
+.welcome p,
+.metric-card p,
+.journal p {
+  color: #94a3b8;
+  margin-top: 8px;
+}
+
+.version {
+  color: #d4af37;
+  border: 1px solid #d4af37;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.welcome {
+  margin: 40px 0 24px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+}
+
+.metric-card {
+  background: #151f2e;
+  border: 1px solid #263244;
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.metric-card h2 {
+  font-size: 30px;
+  margin-top: 16px;
+}
+
+.positive {
+  color: #4ade80;
+}
+
+.journal {
+  background: #151f2e;
+  border: 1px solid #263244;
+  border-radius: 12px;
+  padding: 30px;
+  margin-top: 30px;
+}
+
+@media (max-width: 900px) {
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard {
+    padding: 20px;
+  }
+}
+.delete-button {
+  background: rgba(239, 68, 68, 0.08);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.delete-button:hover {
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+}
+
+.delete-button:active {
+  transform: scale(0.96);
+}
+.edit-button {
+  background: rgba(212, 175, 55, 0.08);
+  color: #d4af37;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: all 0.2s ease;
+}
+
+.edit-button:hover {
+  background: #d4af37;
+  color: #0d111c;
+}
+.journal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.export-button {
+  background: rgba(212, 175, 55, 0.08);
+  color: #d4af37;
+  border: 1px solid #d4af37;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.export-button:hover {
+  background: #d4af37;
+  color: #0d121d;
+}
