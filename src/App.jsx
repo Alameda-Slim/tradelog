@@ -138,16 +138,35 @@ const dailyPnL = Object.entries(
  function addTrade(event) {
   event.preventDefault()
 
-  if (
-    !asset.trim() ||
-    !lots.trim() ||
-    !profit.trim() ||
-    !Number.isFinite(Number(lots)) ||
-    Number(lots) <= 0 ||
-    !Number.isFinite(Number(profit))
-  ) {
-    return
-  }
+  const decimalPattern = /^-?\d+(\.\d{1,2})?$/
+
+const lotValue = Number(lots)
+const profitValue = Number(profit)
+
+if (!asset.trim()) {
+  alert('Please select a valid asset.')
+  return
+}
+
+if (
+  !decimalPattern.test(lots) ||
+  !Number.isFinite(lotValue) ||
+  lotValue < 0.01 ||
+  lotValue > 1000
+) {
+  alert('Lot size must be between 0.01 and 1,000, with a maximum of two decimal places.')
+  return
+}
+
+if (
+  !decimalPattern.test(profit) ||
+  !Number.isFinite(profitValue) ||
+  profitValue < -10000000 ||
+  profitValue > 10000000
+) {
+  alert('Profit/Loss must be between -10,000,000 and 10,000,000 USD, with a maximum of two decimal places. Scientific notation is not allowed.')
+  return
+}
 
   const tradeData = {
     asset: asset.trim().toUpperCase(),
@@ -389,25 +408,28 @@ const dailyPnL = Object.entries(
           <label>
             Lot Size
             <input
-              type="number"
-              min="0.01"
-              step="0.01"
-              value={lots}
-              onChange={e => setLots(e.target.value)}
-              required
-            />
+  type="number"
+  min="0.01"
+  max="1000"
+  step="0.01"
+  value={lots}
+  onChange={e => setLots(e.target.value)}
+  required
+/>
           </label>
 
           <label>
             Net Profit / Loss (USD)
             <input
-              type="number"
-              step="0.01"
-              placeholder="50 or -25"
-              value={profit}
-              onChange={e => setProfit(e.target.value)}
-              required
-            />
+  type="number"
+  min="-10000000"
+  max="10000000"
+  step="0.01"
+  placeholder="50 or -25"
+  value={profit}
+  onChange={e => setProfit(e.target.value)}
+  required
+/>
           </label>
 
           <button type="submit" className="save-button">
