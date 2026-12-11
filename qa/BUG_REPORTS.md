@@ -8,7 +8,7 @@
 - Module: New Trade
 - Severity: Medium (Provisional)
 - Priority: High (Provisional)
-- Status: OPEN
+- Status: CLOSED
 - Testing Type: Exploratory Testing
 - Environment: Production
 - Browser: Google Chrome
@@ -82,3 +82,103 @@ Pending.
 | Open | 1 |
 | Fixed | 0 |
 | Closed | 0 |
+
+
+---
+
+## BUG-001 — Defect Resolution and Closure
+
+### Resolution Information
+
+| Field | Details |
+|---|---|
+| Bug ID | BUG-001 |
+| Resolution | Fixed |
+| Final Status | CLOSED |
+| Closure Date | December 10, 2026 |
+| Verified By | Eduardo Botero |
+| Application Version | V1.0 |
+| Fix Commit | 882dd2e |
+| Production Environment | Vercel |
+
+### Root Cause
+
+The original implementation validated whether
+numeric inputs were finite but did not enforce
+appropriate business limits or decimal precision.
+
+This allowed excessively large profit values
+to be accepted and stored by the application.
+
+### Implemented Solution
+
+Input validation was implemented at both the
+HTML form and application logic levels.
+
+The following validation rules were introduced:
+
+- Minimum lot size: 0.01.
+- Maximum lot size: 1,000.
+- Minimum profit/loss: -10,000,000 USD.
+- Maximum profit/loss: 10,000,000 USD.
+- Maximum precision: two decimal places.
+- Scientific notation is not permitted.
+- Invalid inputs prevent trade creation or editing.
+- Validation feedback is provided to the user.
+
+### Verification Results
+
+| Verification Phase | Result |
+|---|---|
+| Bug Fix Retesting | PASSED (17/17) |
+| Regression Testing | PASSED (8/8) |
+| Build Validation | PASSED |
+| Lint Validation | PASSED |
+| Production Deployment | PASSED |
+| Production Verification | PASSED (3/3) |
+| Evidence Audit | PASSED (107/107 links) |
+
+### Supporting Documentation
+
+- [Bug Fix Retesting Results](RETEST_RESULTS.md)
+- [Regression Testing Results](REGRESSION_RESULTS.md)
+- [Production Verification Results](PRODUCTION_RESULTS.md)
+
+### Closure Justification
+
+The original defect was successfully retested
+in both local and production environments.
+
+The application rejected the previously accepted
+invalid profit value of 5e+26.
+
+Boundary value analysis, input validation testing,
+regression testing, and production verification
+were successfully completed.
+
+Valid trading operations remained functional,
+and no new confirmed defects were identified
+within the executed testing scope.
+
+The evidence audit confirmed that all 107
+referenced evidence links resolved to existing
+files at the time of verification.
+
+### Remaining Limitations
+
+The implemented fix prevents new invalid records
+from being created or saved through the trade form.
+
+Previously stored invalid records are not
+automatically corrected or removed.
+
+### Final Resolution
+
+BUG-001 is considered resolved and verified
+within the defined testing scope.
+
+**Final Status: CLOSED**
+
+**Verified by:** Eduardo Botero
+
+**Closure Date:** December 10, 2026
